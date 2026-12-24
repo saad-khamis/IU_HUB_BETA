@@ -1,39 +1,49 @@
-# IU_HUB: University Student Portal (beta)
+# IU_HUB
 
-A redesign of Innovation University's student information system, made by one of its students. It is an independent project, not the university's official portal.
+A proposed redesign of the student portal at Innovation University. This is a personal student project, not the official portal, and all the data in it is made up.
 
-This is the front end only. It runs on demo data and has no back end yet.
+![IU_HUB dashboard](docs/dashboard.png)
 
-![IU_HUB dashboard with CGPA progress, grade distribution and registered courses](docs/dashboard.png)
+## What a student can do
 
-## What works
+- **Dashboard:** see the CGPA trend, grade distribution, registered hours and fees in one place
+- **Courses and registration:** add and drop courses, up to 18 credit hours
+- **Payments:** see what is paid and what is still due
+- **Profile:** view academic and personal details
+- **Search and dark mode:** find a page or course quickly, and switch between light and dark
 
-- **Dashboard:** CGPA progress chart, grade distribution, registered courses and an academic summary
-- **Registration:** add and drop courses, with a limit of 18 credit hours
-- **Payments:** outstanding fees, payment history and a demo payment
-- **Courses and profile** pages
-- **Search** across pages and courses
-- **Light and dark themes**, remembered between visits
+![Course registration](docs/registration.png)
 
-## Not finished yet
+## How it is built
 
-- There is no back end. The data lives in `src/data`, and course or payment changes are lost when you refresh.
-- Sign-in is a demo with one fixed account, shown on the login page.
-- The notifications and lectures pages are in `src/pages`, but they are not linked yet.
+- React 19 with React Router, built with Vite
+- Tailwind CSS for styling and Recharts for the charts
+- Every page gets its data from one file, `src/data/api.js`. It returns demo data today, so a real back end can replace it with few changes to the pages.
+
+```
+src/
+  pages/        one file per page
+  components/   layout and shared UI parts
+  data/         demo data and the functions that serve it
+  auth/         demo sign-in
+  config/       page routes and menu
+```
 
 ## Run it
+
+You need Node.js 20.19 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the address Vite prints, then sign in with the demo account shown on the login page.
+Open the address that Vite prints, then sign in with the demo account: username `saad`, password `1234`.
 
-## Built with
+## Status
 
-React 19, Vite, React Router, Tailwind CSS, Recharts and Lucide icons.
+This is a front-end beta. The sign-in is for the demo only, and changes are lost when the page reloads. The next step is a back end with real accounts.
 
----
+## Author
 
-Designed and built by [Saad Khamis](https://saad-khamis.github.io).
+Saad Khamis: [portfolio](https://saad-khamis.github.io), [LinkedIn](https://www.linkedin.com/in/saad-khamis)
